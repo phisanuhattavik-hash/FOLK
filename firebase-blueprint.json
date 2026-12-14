@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing product with per-size inventory and automated restock parameters",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "เสื้อเชิ้ต",
+            "เสื้อยืด",
+            "ฮู้ดดี้",
+            "นิตแวร์",
+            "แจ็คเก็ต",
+            "เบลเซอร์และสูท",
+            "กางเกง",
+            "กระโปรงและเดรส",
+            "ชุดกีฬาและลำลอง",
+            "แอคเซสซอรี"
+          ]
+        },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "price": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "silhouette": {
+          "type": "string",
+          "enum": [
+            "shirt",
+            "hoodie",
+            "trousers",
+            "jacket",
+            "cardigan",
+            "tee",
+            "blazer",
+            "dress",
+            "skirt",
+            "shorts",
+            "polo",
+            "accessory"
+          ]
+        },
+        "colorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "colorHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "fabric": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sizeStock": { "type": "object" },
+        "totalStock": { "type": "number" },
+        "reorderPoint": { "type": "number" },
+        "reorderQty": { "type": "number" },
+        "autoRestock": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sku", "name", "category", "description", "price", "costPrice",
+        "imageUrl", "silhouette", "colorName", "colorHex", "fabric",
+        "sizeStock", "totalStock", "reorderPoint", "reorderQty",
+        "autoRestock", "isActive", "createdAt", "updatedAt"
+      ]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Registered store member profile with loyalty tier, points, and saved delivery info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "defaultAddress": { "type": "string", "maxLength": 300 },
+        "preferredSize": { "type": "string", "enum": ["S", "M", "L", "XL"] },
+        "role": { "type": "string", "enum": ["member", "staff", "admin"] },
+        "tier": { "type": "string", "enum": ["Classic", "Silver", "Gold"] },
+        "points": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "ordersCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "email", "displayName", "phone", "defaultAddress",
+        "preferredSize", "role", "tier", "points", "totalSpent",
+        "ordersCount", "createdAt", "updatedAt"
+      ]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global storefront and automation configuration stored in Firestore",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "freeShippingThreshold": { "type": "number" },
+        "flatShippingFee": { "type": "number" },
+        "silverThreshold": { "type": "number" },
+        "goldThreshold": { "type": "number" },
+        "autoRestockGlobal": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName", "freeShippingThreshold", "flatShippingFee",
+        "silverThreshold", "goldThreshold", "autoRestockGlobal", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer clothing order with atomic stock deduction",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "paymentMethod": { "type": "string", "enum": ["promptpay", "cod", "card"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "packing", "shipped", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber", "userId", "customerName", "customerEmail", "customerPhone",
+        "shippingAddress", "paymentMethod", "items", "subtotal", "shippingFee",
+        "totalAmount", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable audit log of every stock deduction or replenishment",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "sku": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "size": { "type": "string", "enum": ["S", "M", "L", "XL"] },
+        "type": { "type": "string", "enum": ["sale_deduct", "auto_restock", "manual_adjust", "order_cancel_restore"] },
+        "delta": { "type": "number" },
+        "stockBefore": { "type": "number" },
+        "stockAfter": { "type": "number" },
+        "referenceId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "note": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productId", "sku", "productName", "size", "type",
+        "delta", "stockBefore", "stockAfter", "referenceId",
+        "note", "actorId", "createdAt"
+      ]
+    },
+    "RestockAlert": {
+      "title": "RestockAlert",
+      "description": "Automated low-stock reorder alert and fulfillment record",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "sku": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "size": { "type": "string", "enum": ["S", "M", "L", "XL"] },
+        "currentStock": { "type": "number" },
+        "reorderPoint": { "type": "number" },
+        "recommendedQty": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "auto_fulfilled", "approved", "dismissed"] },
+        "triggeredByOrderId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productId", "sku", "productName", "size", "currentStock",
+        "reorderPoint", "recommendedQty", "status", "triggeredByOrderId",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Clothing products and per-size inventory counts"
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Registered customer membership profiles and loyalty tiers isolated to owner and admin"
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Storewide shipping, loyalty, and automation settings"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII isolated to owner and admin"
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Audit log of automated and manual inventory transactions"
+    },
+    "/restockAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/RestockAlert" },
+      "description": "Automated reorder triggers and replenishment status"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Store admin allowlist documents"
+    }
+  }
+}

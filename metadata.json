@@ -1,0 +1,6 @@
+{
+  "name": "KHAM ATELIER — ร้านเสื้อผ้าออนไลน์และระบบสต็อกอัตโนมัติ",
+  "description": "แพลตฟอร์มร้านค้าขายเสื้อผ้าออนไลน์พร้อมระบบตัดสต็อกแบบเรียลไทม์ แจ้งเตือนสินค้าใกล้หมด และเติมสต็อกอัตโนมัติ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
